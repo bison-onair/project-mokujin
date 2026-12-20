@@ -3,12 +3,24 @@
    Colors, fonts, sizes and spacing live here as variables.
    base.css reads these variables, so changing a value here changes
    the whole site. No page needs to be touched.
+
+   THE SITE HAS FOUR LOOKS (visitors pick one with the Style button):
+     Clean + Light   (the plain :root block below)
+     Clean + Dark    (:root[data-mode="dark"])
+     Dojo  + Light   (:root[data-mood="dojo"])
+     Dojo  + Dark    (:root[data-mood="dojo"][data-mode="dark"])
+   js/theme-init.js sets data-mood and data-mode on the <html> tag.
    ====================================================================== */
 
 /* ====== FONT FILES (loaded from Google Fonts, needs internet) ====== */
 @import url("https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
+/* ======================================================================
+   LOOK 1: CLEAN + LIGHT  (the default)
+   ====================================================================== */
 :root {
+  color-scheme: light;
+
   /* ====== COLORS ====== */
   --bg:            #ffffff;   /* page background */
   --surface:       #f4f4f5;   /* cards and panels */
@@ -21,6 +33,15 @@
   --good:          #1f7a3f;   /* strengths dot */
   --bad:           #b3261e;   /* weaknesses dot */
   --frame:         #8a5a00;   /* frame numbers (10f, 14f ...) */
+
+  /* ====== WOOD COLORS (only used by the Dojo look, kept here so every look has them) ====== */
+  --wood-1:        #8f6036;   /* wood, light side */
+  --wood-2:        #744a27;   /* wood, dark side */
+  --wood-text:     #fff6e6;   /* text on wood */
+  --wood-edge:     #4a2d18;   /* dark edge under wood pieces */
+  --wood-hi:       #f3c677;   /* brass highlight on wood (current page underline) */
+  --carve-hi:      rgba(255, 255, 255, 0.55);  /* light edge under carved headings */
+  --carve-lo:      rgba(60, 30, 10, 0.35);     /* dark edge above carved headings */
 
   /* ====== FONTS ====== */
   --font-name:     "Newsreader", Georgia, serif;                                      /* character name (the big h1 title) */
@@ -46,3 +67,121 @@
   --radius:        8px;
   --max-width:     1100px;
 }
+
+/* ======================================================================
+   LOOK 2: CLEAN + DARK
+   ====================================================================== */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg:            #101216;
+  --surface:       #181b21;
+  --surface-alt:   #21252d;
+  --border:        #2e333d;
+  --text:          #eceef2;
+  --text-muted:    #9aa1ae;
+  --accent:        #7c9cff;
+  --accent-text:   #0b0d12;
+  --good:          #4fd08a;
+  --bad:           #ff7a70;
+  --frame:         #e0a84a;
+}
+
+/* ======================================================================
+   LOOK 3: DOJO WOOD + LIGHT
+   ====================================================================== */
+:root[data-mood="dojo"] {
+  --bg:            #f3eadb;
+  --surface:       #e9dcc4;
+  --surface-alt:   #dfcfb0;
+  --border:        #bfa273;
+  --text:          #24160d;
+  --text-muted:    #6a523a;
+  --accent:        #a02b25;
+  --accent-text:   #ffffff;
+  --good:          #27693a;
+  --bad:           #a52a22;
+  --frame:         #84560a;
+
+  /* the wood grain picture (a tiny SVG drawn by the browser, no image file needed) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.45' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .03 0 0 0 1.1 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ======================================================================
+   LOOK 4: DOJO WOOD + DARK
+   ====================================================================== */
+:root[data-mood="dojo"][data-mode="dark"] {
+  --bg:            #1a120d;
+  --surface:       #251a13;
+  --surface-alt:   #30231a;
+  --border:        #4a3422;
+  --text:          #f3e6cf;
+  --text-muted:    #b89f80;
+  --accent:        #ec6f66;
+  --accent-text:   #1a0e0c;
+  --good:          #5fd08a;
+  --bad:           #ff8a80;
+  --frame:         #e0a84a;
+
+  --wood-1:        #6a452a;
+  --wood-2:        #47301c;
+  --wood-text:     #efdcc0;
+  --wood-edge:     #1e1209;
+  --carve-hi:      rgba(255, 255, 255, 0.10);
+  --carve-lo:      rgba(0, 0, 0, 0.70);
+}
+
+/* ======================================================================
+   DOJO WOOD EXTRAS
+   Everything below only happens when the Dojo look is on.
+   The reading area stays flat and calm. Wood is only used for the
+   header, footer, picture frame and the edges of cards.
+   ====================================================================== */
+
+/* ====== WOODEN HEADER AND FOOTER ====== */
+:root[data-mood="dojo"] .site-header,
+:root[data-mood="dojo"] .site-footer {
+  background:
+    var(--grain),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, 0.13) 46px 48px),
+    linear-gradient(var(--wood-1), var(--wood-2));
+  background-size: 300px 120px, auto, auto;
+  color: var(--wood-text);
+}
+:root[data-mood="dojo"] .site-header { border-bottom: 4px solid var(--wood-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+:root[data-mood="dojo"] .site-footer { border-top: 4px solid var(--wood-edge); }
+:root[data-mood="dojo"] .brand,
+:root[data-mood="dojo"] .site-nav a { color: var(--wood-text); }
+:root[data-mood="dojo"] .site-nav a:not(.current) { opacity: 0.9; }
+:root[data-mood="dojo"] .site-nav a.current { color: #ffffff; border-bottom-color: var(--wood-hi); }
+:root[data-mood="dojo"] .style-btn { color: var(--wood-text); border-color: rgba(255, 255, 255, 0.4); }
+:root[data-mood="dojo"] .style-btn:hover { background: rgba(0, 0, 0, 0.18); color: #ffffff; }
+:root[data-mood="dojo"] .brand-mark { display: block; }
+
+/* ====== CARVED HEADINGS ====== */
+:root[data-mood="dojo"] h1 { text-shadow: 0 1px 0 var(--carve-hi), 0 -1px 0 var(--carve-lo); }
+
+/* ====== PLAQUE CARDS WITH PEGS ====== */
+:root[data-mood="dojo"] .card {
+  position: relative;
+  border-bottom: 5px solid var(--wood-edge);
+  box-shadow: inset 0 3px 8px rgba(60, 35, 15, 0.16);
+}
+:root[data-mood="dojo"] .card::before,
+:root[data-mood="dojo"] .card::after {
+  content: "";
+  position: absolute; top: 9px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9b27a, #6b4524);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+:root[data-mood="dojo"] .card::before { left: 10px; }
+:root[data-mood="dojo"] .card::after  { right: 10px; }
+
+/* ====== PICTURE FRAME, CHIPS, BUTTONS, ROSTER CARDS ====== */
+:root[data-mood="dojo"] .hero-image {
+  border: 8px solid var(--wood-1);
+  box-shadow: inset 0 0 0 2px var(--wood-edge), inset 0 8px 16px rgba(0, 0, 0, 0.25), 0 3px 0 var(--wood-edge);
+}
+:root[data-mood="dojo"] .chip { border-bottom: 3px solid var(--wood-edge); }
+:root[data-mood="dojo"] .button { border-bottom: 4px solid rgba(0, 0, 0, 0.35); }
+:root[data-mood="dojo"] .roster-card { border-bottom: 4px solid var(--wood-edge); }
